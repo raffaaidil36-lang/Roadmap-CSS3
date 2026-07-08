@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        h1 { color: red;}
+
+        p {color: blue;}
+
+        button {background: pink; padding: 10px; color: white; border: none; border-radius: 5px;}
+        
+    </style>
+</head>
+<body>
+
+        <h1>Judul Besar</h1>
+
+        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Rerum, aliquam?</p>
+        <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Praesentium, accusantium.</p>
+
+        <button>Btn</button>
+
+    <!-- FONDASI CSS -->
+    <!-- 
+        Definisi sederhana
+            CSS singkatan dari Cascading Style Sheet, CSS berguna untuk memberikan style pada halaman Web, atau MENGATUR TAMPILAN VISUAL
+            --- CSS DIPROSES OLEH BROWSER, BUKAN SERVER ---
+
+            Cara kerja CSS:
+                CSS bekerja dengan 2 langkah sederhana:
+                1. Pilih elemen HTML mana yang mau di style (selector)
+                2. Tentukan stylernya (declaration)
+
+                Struktur CSS:
+                p               -> selector (siapa yang ditargetkan)
+                {               -> buka blok
+                    color:      -> property (apa yang diubah)
+                    red;        -> value (diubah jadi apa)
+                }               -> tutup blok
+
+                ------------------------------------------------------
+
+        
+        Makna kata "Cascading"
+            Kata Cascading (mengalir seperti air terjun) punya makna penting: Maksudnya bayangkan air terjun bertingkat - air mengalir dari atas ke bawah.
+            CSS bekerja sama. Aturan dibaca dari atas ke bawah, dan jika ada dua aturan yang bentrok, ada sistem prioritas yang menentukan menang.
+
+            Contoh:
+
+            File CSS
+
+            p { color: red; }   // Aturan 1
+            p { color: blue; }  // Aturan 2 - INI yang menang karena di bawah
+
+            Hasilnya: semua <p> berwarna biru
+
+            --- (NAMUN JIKA SEPERTI INI) ---
+
+            --------- CSS ------------
+            #judul { color: red; }      // ID Selector - prioritas TINGGI   (JADI MENANG YANG INI)
+            h1 { color: blue; }         // Element Selector - prioritas RENDAH
+
+            --------- HTML -----------
+            <h1 id="judul"> Hallo </h1>
+
+            Meskipun h1 ditulis belakangan, karena #judul punya PRIORITAS LEBIH TINGGI.
+    -->
+
+</body>
+</html>

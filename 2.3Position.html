@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POSITION</title>
+</head>
+<body>
+    <!--
+        ! TOPIK 2.3 - POSITION
+        ? POSITION adalah properti yang mengontrol bagaimana dan dimana elemen ditempatkan di halaman, ada 5 nilai Position yang harus dikuasai:
+
+        Sebelum masuk ke masing-masing, ada konsep penting yang harus dipahami dulu.
+
+        * > Konsep Dasar - Normal Flow
+            Normal Flow adalah cara browser menyusun elemen secara default - dari atas ke bawah, kiri ke kanan, tanpa gangguan.
+            Beberapa nilai position akan mengeluarkan elemen  dari Normal Flow - Elemen lain seolah tidak "melihat" elemen tersebut.
+
+        * > Properti Ofset
+            Setelah elemen diberi position (selain static), kamu bisa menggesernya dengan:
+
+            top: 20px;          - Geser dari atas
+            right: 20px;        - Geser dari kanan
+            bottom: 20px;       - Geser dari bawah
+            left: 20px;         - Geser dari kiri
+
+        ? NILAI - NILAI POSITION
+
+        * 1. POSITION: STATIC;
+                Nilai default, semua elemen. Elemen mengikuti normal flow sepenuhnya
+                
+                Ciri-ciri:
+                - Tidak bisa digeser dengan top, left, righgt, bottom
+                - Tidak terpengaruh z-index
+                - Tidak bisa jadi "titik acuan" untuk elemen absolute di dalamnya
+
+        * 2. POSITION: RELATIVE;
+                Elemen tetap di normal flow, tapi bisa digeser dari posisi aslinya. Ruang asli elemen tetap dipertahankan.
+
+
+                todo: 2 Kegunaan utama Relative
+                1. Menggeser elemen sedikit dari posisi aslinya:
+
+                .ikon {
+                    position: relative;
+                    top: 5px;               - Turunkan 2px agar sejajar visual dengan teks
+                }
+
+                2. Menjadi "titik acuan" (containing block) untuk elemen absolute di dalamnya:
+
+                .kartu {
+                    position: relative;     - Ini yang paling sering dipakai
+                }
+                .kartu .badge {
+                    position: absolute;     - badge akan relatif ke .kartu, bukan ke halaman
+                }
+
+        * 3. POSITION: ABSOLUTE;
+                Elemen akan dikeluarkan dari normal flow sepenuhnya. Elemen lain tidak "melihat" dia - Seolah dia tidak ada.
+                Posisinya relatif terhadap ancestor terdekat yang punya positio selain static.
+
+                .parent {
+                    position: relative;         - menjadi titik acuan
+                    width: 300px;
+                    height: 200px;
+                }
+                
+                .child {
+                    position: absolute;
+                    top: 0;
+                    right: 0;
+
+                    - Child ini akan menempel di pojok kanan atas .parent Nya
+                }
+
+                ? Aturan penting - "Siapa yang jadi titik Acuan dari Absolute?"
+                Browser akan mencari ke atas (ancestor):
+                - Apakah ada Position dengan Value: relative, absolute, fixed, sticky? (Kalau ada maka itu yang jadi titik Acuan Nya)
+                - Kalau seandainya tidak ada sama sekali, maka halaman/body html yang akan jadi titik acuannya.
+
+        * 4. POSITION: FIXED;
+                Elemen akan dikeluarkan dari normal flow dan posisinya relatif terhadap VIEWPORT (JENDELA BROWSER). Bukan terhadap parent
+                manapun. Tidak ikut Scroll.
+
+                ? MASALAH UMUM, DENGAN MEMBERI FIXED PADA NAVBAR:
+                Karena navbar dikeluarkan dari normal flow, Konten dibawahnya akan naik ke atas dan tertutup Navbar. Solusinya:
+
+                ?CSS:
+                .navbar {
+                    position: fixed;
+                    top: 0;
+                    height: 60px;
+                }
+                body {
+                    padding-top: 60px;          - Dorong konten ke bawah sejauh tinggi navbar -
+                }
+
+        * 5. POSITION: STICKY;
+                Perilaku gabungann relative dan fixed. Elemen berperilaku seperti relative saat dalam area normalnya, lalu
+                "Menempel" seperti fixed saat mencapai batas scroll yang ditentukan
+                .header-tabel {
+                    position: sticky;
+                    top: 0;                     - Menempel di Top 0 saat di Scroll
+                    background: white;
+                    z-index: 10;
+                }
+
+                ? SYARAT AGAR STICKY BEKERJA:
+                1. Harus ada top, bottom, left, atau right
+                2. Parent tidak boleh overflow: hidden;
+                                      overfloe: auto;
+                3. Parent harus cukup tinggi - Sticky berhenti "Menempel" saat keluar dari Parentnya
+
+                ? KASUS PENGGUNAAN STICKY:
+                1. Header kolom tabel yang panjang
+                2. Sidebar navigasi yang mengikuti Scroll
+                3. Sticky section headers (Seperti kontak di Aplikasi Hp)
+
+                CSS
+                .sidebar {
+                    position: sticky;
+                    top: 80px;                     - 80px dari atas Viewport (ruang untuk navbar) -
+                    height: fit-content;           - tinggi sesuai konten -
+                }
+        
+        * BAGIAN PENTING - Z-INDEX
+                ? Z-INDEXS & STACKING ORDER
+                Ketika elemen saling bertumpang tindih, z-indexs menentukan siapa yang ada di atas
+
+                ? Aturan z-indexs:
+                - Hanya bekerja pada elemen yang punya position -SELAIN STATIC-
+                - Nilai lebih besar = lebih di depan
+                - Bisa negatif (elemen akan berada di belakang flow normal)
+                - Default: z-indexs: auto (sama dengan 0)
+
+        * ========== RINGKASAN TOPIK 2.3 ==========
+        - STATIC ->     Default, ikut normal flow, tidak bisa di geser
+        - RELATIV ->    Ikut normal flow, bisa di geser dari posisi asli, jadi titik acuan untuk absolute di dalamnya
+        - ABSOLUTE->    Keluar dari normal flow, relatif ke parent positioned (atau html jika tidak ada)
+        - FIXED->       Keluar dari normal flow, relatif ke Viewport, tidak ikut scroll
+        - STICKY ->     Relatif + Fixed, menempel saat scroll mencapai batas
+        - Z-INDEXS ->   Urutan tumpukan, hanya bekerja pada positioned elements
+                        nilai lebih besar = lebih di depan
+
+        Pola Paling Sering:
+            Parent      -> Position: relative
+            Child       -> Position: absolute (untuk badge, overlay, tooltip)
+    -->
+</body>
+</html>

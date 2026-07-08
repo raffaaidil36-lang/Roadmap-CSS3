@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2.4 SELECTOR LANJUTAN</title>
+</head>
+<body>
+    <!--
+        !==================================== TOPIK 2.4 - SELECTOR LANJUTAN ====================================
+        Pada topik 1.3 kita sudah belajar selector dasar - element, class, id, universal, dan group. Sekarang naik
+        ke level selector canggih dan presisi.
+
+        Dengan selector lanjutan, kamu bisa menarget elemen berdasarkan hubungannya dengan elemen lain, attributnya,
+        kondisinya, atau bahkan bagian tertentu dari elemen. Tanpa harus menambahkan class baru ke HTML.
+
+        ? ------------------------------------ BAGIAN 1 - COMBINATOR SELECTOR -----------------------------------
+        COMBINATOR adalah selector yang menargetkan elemen berdasarkan hubungan/posisi terhadap elemen lain.
+
+        * 1. Descendant Combinator (spaci)
+        Menargetkan elemen yang berada di dalam elemen lain, tidak peduli seberapa dalam levelnya.
+
+        CSS
+
+        /* Semua <a> yang ada di dalam .navbar */
+        .navbar a {
+            color: white;
+            text-decoration: none;
+        }
+
+        HTML
+        <nav class="navbar">
+            <a href="#"> Link 1</a>                                 <- Kena Style
+            <div class="menu">
+                <a href="#">Link 2</a>                              <- kena Style (meski 2 level dalam)
+                <ul>
+                    <li><a href="#">Link 3</a></li>                 <- kena Style (meski 3 level dalam)
+                </ul>
+            </div>
+        </nav>
+
+        <a a href="#"> Link di Luar</a>
+        
+        -> HATI-HATI : Descendant selector bisa "terlalu luas" - Menargetkan elemen yang tidak di inginkan jika strukturnya dalam.
+
+        * 2. Child Combinator (>)
+        Menargetkan elemen yang merupakan ANAK LANGSUNG dari elemen parent - hanya satu level, tidak lebih.
+
+        CSS
+
+        /*Hanya <li> yang lengsung jadi anak <ul> */
+        ul > li {
+            list-style: none;
+            padding: 8px;
+        }
+
+        HTML
+        <ul>
+            <li>Item 1</li>                                         <- Kena Syle (karena anak langsung ul)
+            <li>Item 2                                              <- Kena Style (Karena anak langsung ul)
+                <ul>
+                    <li>Sub Item</li>                               <- tidak kena Style (Karena anak dari ul dalam, bukan ul luar)
+                </ul>
+            </li>
+        </ul>
+
+        -> KAPAN LEBIH BAIK DARI DESCENDANT: Saat kamu punya nested compenent dan tidak mau style "bocor" yang lebih dalam.
+
+        Contoh:
+        /* Hanya kartu lebel pertama yang dapat padding */
+
+        * 3. Adjacent Sibling Combinator (+)
+        Menargetkan elemen yang LANGSUNG SETELAH elemen tertentu dan punya parent yang sama.
+        
+        CSS
+        /* <p> yang langsung setelah <h2> */
+        h2 + p {
+            font-size: 1.1rem;
+            color: #555;
+            margin-top: 4px;                                        /* kurangi jarak karena sudah dekat h2 *?
+        }
+        
+        HTML
+        <h2>Judul Section</h2>
+        <P>Paragraf pertama setelah h2</p>
+        <p>Paragraf kedua</p>
+        <p>Paragraf Ketiga</p>
+
+
+        * 4. General Sibling Combinator (~)
+        Menargetkan SEMUA ELEMEN setelah elemen tertentu yang punya parent yang sama - tidak harus langsung setelahnya.
+        
+        CSS
+        /* Semua <p> setelah <h2>, dalam parent yang sama */
+        h2 ~ p {
+            color: #444;
+        }
+
+        HTML
+        <div>
+            <P>Sebelum h2</p>                                       <- tidak kena style (karena sebelum h2) 
+            <h2Judul</h2>
+            <p>Setelah h2 langsung</p>                              <- terkena style
+            <div>Bukan p</div>
+            <p>Setelah h2, ada div</p>                              <- terkena style (tidak harus langsung)
+            <p>Setelah h2 juga</p>                                  <- terkena style
+        </div>
+
+        * --------------- PEBANDINGAN 4 COMBINATOR --------------- *
+        A B         ->  Desendant   : semua B di dalam A (berapapun levelnya)
+        A > B       ->  Child       : hanya B yang langsung jadi anak A
+        A + B       ->  Adjacent    : hanya B yang langsung setelah A
+        A - B       ->  Sibling     : semua B setelah A dalam parent yang sama
+
+
+        ? ----------------------------------- BAGIAN 2 - ATTRIBUTE SELECTOR -----------------------------------------
+        Menargetkan elemen berdasarkan ATTRIBUTE HTML yang dimilikinya.
+
+        * 1. Sintaks Attribute Selector
+
+        CSS
+        
+        /* [attr]               -> Punya attribute ini (nilai apapun) */
+            [disable]   { opacity: 0.5; }
+
+        /* [attr="val"]     -> attribute
+
+    
+    -->
+</body>
+</html>

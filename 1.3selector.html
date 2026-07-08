@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SELECTOR CSS</title>
+    <style>
+        h1 {
+            color: red;
+        }
+        h2 {
+            color: yellow;
+        }
+        h3, h4, h5, h6 {
+            color: green;
+        }
+        
+        /* Class Selector */
+        .paragraf {
+            font-size: 1.5rem;
+            color: purple;
+        }
+
+        /* Id Selector */
+        #keterangan {
+            font-weight: 600;
+            color: orange;
+        }
+
+        /* TANTANGAN */
+
+    </style>
+</head>
+<body>
+
+    <!-- 
+        Selector adalah cara kamu memberitahu CSS, elemen mana yang ingin di style. Tanpa selector, CSS tidak tahu siapa yang harus diberi style.
+    -->
+
+    <!-- 1. SELECTOR DALAM CSS (ELEMENT SELECTOR TAG) - ELEMENT SELECTOR
+            Menargetkan semua elemen dengan tag HTML tertentu.
+
+            Karakteristik:
+            - Berlaku ke semua elemen dengan tag tersebut tanpa terkecuali.
+            - Cocok untuk styling default/global.
+            - Prioritas paling rendah di antara selector lainnya.
+    -->
+    <h1>h1 - Muhammad Raffa Aidil</h1>
+    <h2>h2 - Muhammad Raffa Aidil</h2>
+    <h3>h3 - Muhammad Raffa Aidil</h3>
+    <h4>h4 - Muhammad Raffa Aidil</h4>
+    <h5>h5 - Muhammad Raffa Aidil</h5>
+    <h6>h6 - Muhammad Raffa Aidil</h6>
+
+    <!-- 2. CLASS SELECTOR 
+            Menargetkan elemen yang memiliki atribut class tertentu. Diawali dengan tanda titik (.)
+
+            Hal penting tentang class:
+            - Satu class bisa dipakai di banyak elemen berbeda (p, h1, div, span, dll)
+            - Satu elemen bisa punya banya class sekaligus.
+            - Class adalah cara styling yang paling sering di pakai di dunia nyata.
+    -->
+    <p class="paragraf">Lorem ipsum dolor sit amet consectetur adipisicing elit. Itaque, aut.</p>
+
+    <!-- 3. ID SELECTOR
+            Menargetkan elemen dengan atribut id tertentu. Diawali dengan tanda pagar (#)
+
+            Aturan wajib ID:
+            - ID harus unik - satu ID hanya boleh dipakai satu kali per halaman
+            - Prioritasnya lebih tinggi dari class selector
+            - Di dunia nyata, ID lebih sering di pakai untuk JavaScript (getElemenById) bukan untuk styling
+    -->
+    <div id="keterangan">Ini dibuat menggunakan id unik dalam HTML</div>
+
+    <!-- 4. Universal Selector (*) 
+            Menargetkan semua elemen di halaman tanpa terkecuali.
+    -->
+    <pre>
+        <code>
+            (Universal Selector)
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            &lt;div class="container"&gt;
+                &lt;h1&gt;Hello World!&gt;
+            &lt;div&gt;
+        </code>
+    </pre>
+
+    <!-- 5. GROUP SELECTOR
+            Memberikan style yang sama ke beberapa elemen sekaligus, menggunakan tanda Koma(,) . Setiap selector dipisah koma
+    -->
+    <pre>
+        <code>
+            (Group Selector, yang tag sejenis)
+            h1, h2, h3 {
+                color: naviy;
+                font-size: 2rem;
+            }
+
+            (Group Selector, Bisa juga campur beberapa jenis selector:)
+            h1, .text-utama, #tombol-beli {
+                color: blue;
+                text-align: center;
+            }
+        </code>
+    </pre>
+    
+
+    <!-- 6. MENGGABUNGKAN SELECTOR 
+            Kamu bisa menargetkan elemen yang sekaligus memenuhi 2 kondisi dengan menulis selector tanpa spasi
+    -->
+    <pre>
+        <code>
+            (CSS)
+            p.penting {
+                color: red;
+                font-weight: bold;
+            }
+
+            (HTML)
+            <p class="penting">Ini kena -> merah tebal</p>
+            <p>Ini tidak kena</p>
+            <div class="penting">Ini juga tidak kena, karena bukan (p)</div>
+        </code>
+    </pre>
+
+    <!-- ---------------------------------------------------------------------------------------------------------------------------------- -->
+
+    <!-- ================================================== (SELECTOR MANA YANG HARUS DIPAKAI?) ===============================================
+            Ini panduan lengkapnya untuk pemula:
+            
+            Mau styling semua elemen jenis tertentu?
+            - Pakai Elemen Selector      h1 {}
+
+            Mau styling beberapa elemen tertentu saja?
+            - Pakai Class Selector       .nama-class {}
+
+            Mau styling satu elemen yang benar-benar unik?
+            - Pakai ID Selector           #nama-id {}
+
+            Mau styling semua elemen (reset)?
+            - Pakai Universal Selector     * {}
+
+            Mau Styling beberapa selector dengan style sama?
+            - Pakai Group Selector          h1, h2, h3 {}
+                                            h1, .judul #header {}
+    -->
+
+    <!-- ---------------------------------------------------------------------------------------------------------------------------------- -->
+    <!-- CATATAN -->
+    <!-- 
+        (<pre></pre>) = Untuk menampilkan teks / code yang sama persis seperti di kode editor, ke layar.
+
+        --- GUNAKAN KODE PENGGANTI (HTML ENTITIES) ---
+        Ganti < menjadi &lt;
+        Ganti > menjadi &gt;
+
+
+    // ID HANYA BOLEH DIPAKAI SEKALI PERHALAMAN, SEMENTARA CLASS BOLEH DI PAKAI BERKALI-KALI
+    -->
+
+
+    <!-- TANTANGAN -->
+
+    <div class="tantangan">
+        <div id="profil">
+            <img src="" alt="">
+        </div>
+    </div>
+</body>
+</html>

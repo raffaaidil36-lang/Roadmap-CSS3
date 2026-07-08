@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 32px;
+            background: #1a1a2e;
+        }
+        .logo {
+            color: white;
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+        .menu {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+        .menu a {
+            display: inline-block;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-size: 0.95rem;
+            padding: 4px 0;
+            background: red;
+        }
+        .tombol-cta {
+            display: inline-block;
+            padding: 10px 24px;
+            background: #3b82f6;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Sembunyikan menu di layar kecil */
+        @media (max-width: 768px) {
+            .menu {
+                display: none; /* Menu hilang di Mobile */
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div class="logo">MyBrand</div>
+        <ul class="menu">
+            <li><a href="#">Beranda</a></li>
+            <li><a href="#">Tentang</a></li>
+            <li><a href="#">Layanan</a></li>
+            <li><a href="#">Kontak</a></li>
+        </ul>
+        <button class="tombol-cta">Mulai Gratis</button>
+    </div>
+
+    <!-- 
+        =============================
+        TOPIK 2.2 - DISPLAY PROPERTY
+        =============================
+        
+        Display merupakan salah satu properti CSS yang paling sering dipakai setiap hari. Properti ini menentukan Bagaimana sebuah
+        elemen ditampilkan di halaman - Apakah dia memakan satu baris penuh, berdampingan dengan elemen lain atau bahkan disembunyikan sama sekali.
+        Memahami display adalah kunci untuk memahami mengapa elemen-element berperilaku seperti yang mereka lakukan.
+
+        ------------------------------
+        Bagian 1 - Jenis Display Dasar
+        ------------------------------
+        1. Display: block
+            Element block memiliki perilaku:
+            - Memakan seluruh lebar parent (lebar = 100% parent secara default)
+            - Elemen berikutnya otomatis turun ke baris baru
+            - Bisa diberi width, height, margin, padding secara penuh
+
+            CSS
+            div { display: block; }
+
+            Elemen yang secara Default adalah block:
+            Struktural  : div, section, article, header, footer, main, nav, aside
+            Heading     : h1, h2, h3, h4, h5, h6
+            Teks        : p, blockquote, pre
+            list        : ul, ol, li
+            Form        : form, fieldset
+            Lainnya     : hr, table
+
+
+        2. Display: inline
+            Element inline memilik perilaku:
+            - Hanya selebar kontennya - tidak memakan full lebar
+            - Elemen berikutnya berada di sebelahnya (dalam baris yang sama)
+            - Tidak bisa diberi Width dan Height
+            - Margin dan Padding hanya bekerja HORIZONTAL (Kiri-Kanan), tidak vertikal
+
+            CSS
+            span { display: inline; }
+
+            Elemen yang secara default adalah inline:
+            Teks        : span, strong, em, b, i, u, s
+            Link        : a
+            Media       : img, video, (sebetulnya inline-block)
+            Form        : input, button, label, select
+            Lainnya     : code, abbr, cite, q
+
+            ~ Percobaan penting - COBA INI: ~
+                span {
+                    width: 200px;
+                    height: 100px;
+                    margin-top: 20px;
+                    padding-top: 20px;
+                }
+
+        3. Display: inline-block
+            Gabungan terbaik dari block dan inline:
+            - Berdampingan seperti inline (tidak otomatis baris baru)
+            - Bisa Diberi Width, height, margin, padding penuh seperti block
+
+            CSS
+            .tombol { display: inline-block}
+
+            Kapan pakai Inline-Block:
+                ~ Tombol-tombol yang berjajar
+                ~ Badge atau label
+                ~ Navigation Item
+                ~ Elemen yang perlu berdampingan tapi butuh ukuran
+
+        4. Display: none
+            Menyembunyikan elemen sepenuhnya - Elemen tidak terlihat dan tidak mengambil ruang sama sekali.
+
+            CSS
+            .modal { display: none; }                   /* disembunyikan */
+            .modal.aktif { display: block; }            /* tampil saat diberi class aktif */
+
+        --------------------------------------
+        Bagian 2 - Visibility VS Display: None
+        --------------------------------------
+        1. Perbedaan visibility: hidden dan display: none
+            Ini dua cara menyembunyikan elemen yang sering disamakan - padahal berbeda secara fundamental.
+
+            CSS
+            .a { display: none; }                       /* hilang total, tidak ada ruang */
+            .b { visibility: hidden; }                  /* tidak terlihat, TAPI ruangnya tetap ada */
+
+        
+        ------------------
+        Bagian 3 - OPACITY
+        ------------------
+        1. Opacity
+            Mengatur tingkat transparansi elemen - Berbeda dengan visibility dan display: none.
+
+            CSS
+            .transparan { opacity: 0; }                 /* tidak terlihat, tapi ruang tetap ada */
+            .setengah   { opacity: 0.5; }               /* 50% transparan */
+            .penuh      { opacity: 1; }                 /* terlihat penuh (default) */
+
+            Perbedaan Opacity: 0 dengan visibility: hidden:
+            CSS
+            Opacity: 0                                  /* tidak terlihat, ruang ada, MASIH BISA DI KLINK/DI FOKUS */
+            Visibility: hidden                          /* tidak terlihat, ruang ada, TIDAK BISA DI KLIK/DI FOKUS */
+
+            Opacity mempengaruhi seluruh elemen beserta isinya:
+            CSS
+            .kartu { opacity: 0.5; }
+            /* Semua konten di dalam .kartu juga ikut 50% transparan termasuk teks, gambar, tombol - Semuanya */
+
+
+        -------------------
+        Bagian 4 - OVERFLOW
+        -------------------
+        1. Overflow
+            Mengontrol apa yang terjadi ketika konten lebih besar dari ukuran elemen.
+
+            CSS
+            .kotak {
+                width: 200px;
+                height: 100px;
+                overflow: visible;                      /* Default - Konten meluap keluar kotak */
+                overflow: hidden;                       /* Konten dipotong, yang melebihi disembunyikan */
+                overflow: scroll;                       /*  Selalu tampilkan scroll bar */
+                overflow: auto;                         /* Scrollbar muncul hanya jika dibutuhkan */
+                overflow: clip;                         /* Seperti hidden tapi tidak membuat scroll context */
+            }
+
+            Overflow-X dan Overflow-Y -> Kontrol per arah:
+            .table-container {
+                overflow-x: auto;                       /* scroll horizontal jika tabel terlalu lebar */
+                overflow-y: visible;                    /* vertikal tetap normal */
+            }
+
+            __PENGGUNAAN OVERFLOW: HIDDEN, yang paling sering__:
+
+            /* 1. Memotong gambar agar tidak keluar dari border-radius */
+            .avatar {
+                width: 80px;
+                height: 80px;
+                border-radius: 50%;
+                overflow: hidden;                       /* Gambar terpotong jadi lingkaran */
+            }
+
+            /* 2. Clearfix - Membuat parent "melihat" float children */
+            .container {
+                overflow: hidden;
+            }
+
+        ---------------------------
+        Bagian 5 - Display Lainnya
+        ---------------------------
+        1. Display: flex
+            Mengaktifkan FLEXBOX pada elemen. Ini adalah display yang paling sering kamu gunakan di dunia Nyata.
+
+            .navbar {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+        2. Display: grid
+            Mengaktifkan CSS GRID pada elemen.
+
+            .galeri {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 16px;
+            }
+
+        3. Display: inline-flex & inline-grid
+            Seperti flex/grid tapi elemen itu sendiri berperilaku inline (berdampinya dengan elemen lain).
+
+            .badge {
+                display: inline-flex;
+                align-items: center;
+                gap: 4px;
+            }
+            /* Badge bisa berdampingan dengan teks, tapi konten di dalamnya pakai flexbox */
+
+        4. Display: table (dan variannya)
+            Membuat elemen berperilaku seperti tabel HTML tanpa menggunakan tag tabel. Jarang dipakai di era
+            modern - Flexbox dan Grid lebih baik.
+
+
+        ! CARA MEMILIH DISPLAY YANG TEPAT:
+
+        Mau Elemen memakan satu baris penuh?
+        -> display: block;
+
+        Mau Elemen berdampingan, ukuran mengikuti konten, tidak perlu width/height?
+        -> display: inline (atau biarkan default)
+
+        Mau Elemen berdampingan tapi perlu width/height/margin/padding penuh?
+        -> display: inline-block;
+
+        Mau Sembunyikan elemen dan hapus ruangnya?
+        -> display: none;
+
+        Mau layout baris atau kolom yang flexsibel?
+        -> display: flex;
+
+        Mau layout dua dimensi (Baris dan Kolom)?
+        -> display: gris;
+
+        ! TAMBAHAN 
+        visibility: hidden; tidak terlihat, tetapi ruang tetap ada
+        opacity: 0;         tidak terlihat, ruang ada, masih bisa diklik
+        overflow: hidden;   konten terpotong di tepi elemen
+        overflow: auto;     scrollbar muncul jika konten meluap
+    -->
+</body>
+</html>

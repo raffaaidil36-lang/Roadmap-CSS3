@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        .kartu {
+            width: 280px;
+            margin: 16px;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 0 7px 4px rgba(0, 0, 0, 0.1);
+        }
+        .foto {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .info {
+            padding: 16px;
+        }
+        .nama {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 8px;
+        }
+        .harga {
+            font-size: 1.1rem;
+            color: #16a34a;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+        .tombol {
+            width: 100%;
+            padding: 10px 0;
+            background: #3b82f6;
+            color: white;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="kartu">
+        <img src="https://images.unsplash.com/photo-1608231387042-66d1773070a5?q=80&w=774&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="" class="foto">
+        <div class="info">
+            <h3 class="nama">Sepatu Lari Pro</h3>
+            <p class="harga">Rp 350.000</p>
+            <button class="tombol">Beli Sekarang</button>
+        </div>
+    </div>
+    <!-- 
+        --------------------------------------------------------(BOX MODEL)--------------------------------------------------------------------
+        "DI CSS, SETIAP ELEMEN HTML ADALAH SEBUAH KOTAK", tidak peduli ituh teks, gambar, tombol, atau div - semuanya adalah Kotak
+        -> Setiap Kotak teridiri dari 4 Lapisan:
+            ~ CONTENT = Area isi - teks, gambar, video
+            ~ PADDING = Ruang antara content dan border
+            ~ BORDER  = Garis tepi kotak
+            ~ MARGIN  = Ruang di luar border, antara elemen lain
+
+
+        1. WIDTH & HEIGHT   
+            Mengatur ukuran area konten.
+
+            CSS
+                width : 300px;                      /* piksel - ukuran tetap */
+                width : 50%;                        /* 50% dari lebar parent */
+                width : 100vw;                      /* 100% lebar viewport */
+                width : auto;                       /* browser hitung otomatis (default) */
+                width : fit-content;                /* selebar kontennya */
+                width : min-content;                /* selebar mungkin tanpa overflow */
+                width : max-content;                /* selebar konten tanpa wrap */
+
+            MIN-WIDTH, MAX-WIDTH, MIN-HEIGHT, MAX-HEIGHT:
+
+                .kartu {
+                    width: 100%                     /* fleksibel mengikuti parent */
+                    max-width: 600px;               /* tapi tidak lebih dari 600px */
+                    min-width: 200px;               /* dan tidak kurang dari 200px */
+                }
+                Ini adalah pola yang sangat umum untuk membuat elemen responsif
+    
+        2. PADDING
+        
+            4 cara menulis padding:
+
+                /* satu nilai = semua sisi sama */
+                padding: 20px;
+
+                /* dua nilai = atas-bawah | kiri-kanan */
+                padding: 10px 20px;
+
+                /* tiga nilai = atas | kiri-kanan | bawah */
+                padding: 10px 20px 30px;
+
+                /* empat nilai = searah jarum jam: atas kanan bawah kiri */
+                padding: 10px 20px 30px 40px;
+
+        3. BORDER
+            Border membutuhkan 3 nilai untuk tampil: ketebalan, gaya, dan warna.
+
+            CSS
+            .kotak {
+                border: 2px solid black;
+            }
+            
+            border-style-gaya garis(wajib ada, jika tidak ada border tidak akan ada):
+            border-style: solid;
+            border-style: dashed;
+            border-style: dotted;
+            border-style: double;
+            border-style: groove;
+            border-style: ridge;
+            border-style: inset;
+            border-style: outset;
+            border-style: none;
+
+            CSS
+            border-width: 1px;
+            border-width: thin;
+            border-width: medium;
+            border-width: thick;
+
+            CSS
+            border-color: black;
+            border-color: #e2e8f0;
+            border-color: rgb(0, 0, 0, 0.1);
+            border-color: rgb(0, 0, 0, 0.1);
+            border-color: transparent;
+
+        4. Border-radius
+            Membulatkan sudut border.
+
+                /* Semua sudut sama */
+                .kartu { border-radius: 8px; }
+
+                /* Setiap sudut berbeda (searah jarum jam)
+                .unik { border-radius: 10px 0 10px 0; }
+
+                /* Pil / Pill shape */
+                border-radius: 9999px;
+
+        5. Margin
+            Margin adalah ruang di luar border, antara elemen ini dengan elemen lain di sekitarnya. Margin tidak memiliki warna-selalu
+            transparan, memperlihatkan background parent.
+
+            CSS
+            .kartu {
+                margin: 20px;               /* jarak 20px ke semua elemen di sekitarnya */
+            }
+
+            margin: 10px;                   /* semua sisi */
+            margin: 10px 20px;              /* atas-bawah | kiri-kanan */
+            margin: 10px 20px 30px;         /* atas | kiri-kanan | bawah */
+            margin: 10px 20px 30px 40p;     /* atas - kanan - bawah - kiri */
+
+        6. Margin: Auto (Centering Horizontal)
+            Ini adalah teknik paling klasik untuk memusatkan elemen secara horizontal.
+
+                CSS
+                .container {
+                    width: 800px;
+                    margin: 0 auto;
+                    /* margin atas-bawah = 0 */
+                    /* margin kiri-kanan = auto (dibagi rata = otomatis terpusat) */
+                }
+                Syarat agar margin: auto bekerja:
+                - Elemen harus display: block;
+                - Elemen harus punya width yang ditentukan (bukan 100%)
+
+        7. Margin Collapse
+            Ini adalah perilaku CSS yang sering membingungkan pemula. Margin vertikal antara dua elemen block bisa "collapse" (bergabung menjadi satu).
+
+                CSS
+                .atas { margin-bottom: 30px; }
+                .bawah { margin-top: 20px; }
+
+                Perkiraan pemula: jarak =30px + 20px = 50px
+                Kenyataan: jarak = max(30px, 20px) = 30px -> yang lebih besar yang dipakai
+
+        8. Box-sizing (Paling penting)
+            box-sizing: content-box -> Width =content saja (default)
+            box-sizing: border-box -> Width =content + padding + border (logis, gunakan ini)
+
+        9. CSS Reset Global
+            Hampir semua developer modern selalu menulis ini di paling atas file CSS mereka:
+                *, *::before, *::after {
+                    box-sizing: border-box;
+                    margin: 0;
+                    padding: 0;
+                }
+
+        10. 
+
+    -->
+</body>
+</html>

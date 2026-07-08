@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- 
+        Ada 3 cara menulis/menghubungkan CSS ke HTML:
+
+            1. Cara 1 - Inline CSS
+            CSS ditulis langsung ke dalam tag HTML menggunakan attribute <style>
+
+                <p style="color: red; font-size: 18px;"> Ini teks merah </p>
+            
+            2. Cara 2 - Internal CSS
+            CSS ditulis di dalam tag <style> yang di letakkan di dalam <head> HTML
+
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <style>
+                        p {
+                            color: red;
+                            font-size: 18px;
+                        }
+                        h1 {
+                            color: blue;
+                            text-align: center;
+                        }
+                    </style>
+                </head>
+                </body>
+                    <h1>Judul Berita</h1>
+                    <p>Ini teks merah</p>
+                    <p>Ini juga merah</p>
+                </body>
+                </html>
+
+            3. Cara 3 - External CSS (Cara yang di anjurkan)
+            CSS ditulis di file terpisah dengan ekstensi.css, lalu dihubungkan ke HTML menggunakan tag <link>.
+
+            File HTML (index.html)
+                <DOCTYPE html>
+                <html>
+                <head>
+                    <link rel="stylesheet" href="style.css">
+                </head>
+                <body>
+                    <h1>Judul</h1>
+                    <p>Paragraf Pertama</p>
+                    <p>Paragraf Kedua</p>
+                </body>
+                </html
+
+            File CSS (style.css)
+                p {
+                    color: red;
+                    font-size: 18px;
+                }
+                h1 {
+                    color: blue;
+                    text-align: center;
+                }
+
+            Penjelasan tag <link>:
+            <link rel="stylesheet" href="style.css">
+    -->
+</body>
+</html>

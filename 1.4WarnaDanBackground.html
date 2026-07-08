@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROPERTI WARNA & BACKGROUND</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        .hero {
+            background: linear-gradient(rgb(0, 0, 0, 0.6), rgb(0, 0, 0, 0.6)),
+                        url('https://images.unsplash.com/photo-1709884735017-114f4a31f944?q=80&w=929&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D') center / cover no-repeat;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .hero-judul {
+            color: white;
+            font-size: 48px;
+        }
+        .hero-sub {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Contoh Nyata - Hero Section  -->
+    <div class="hero">
+        <h1 class="hero-judul">Selamat Datang</h1>
+        <p class="hero-sub">Ini adalah website saya</p>
+    </div>
+
+    <!---------------------------------------------(WARNA & BACKGROUND)-------------------------------------------->
+
+    <!-- 
+        ------(Topik 1.4 Warna & Background)
+
+        ========(FORMAT WARNA)========
+
+        1. NAMED COLORS (Warna Bernama)
+            CSS memiliki 140+ nama warna yang bisa langsung dipakai.
+
+            Contoh dalam Code:
+            
+            h1 { color: red; }
+            p { color: tomato; }
+            div { color: background: steelblue; }
+            button { color: white; background: darkgreen; }
+
+            Beberapa nama warna yang sering dipakai:
+            CODE:
+
+            Merah       : red, tomato, crimson, firebrick
+            Biru        : blue, royalblue, steelblue, navy, dodgerblue
+            Hijau       : green, limegreen, seagreen, teal
+            Kuning      : yellow, gold, khaki
+            Orange      : orange, darkorange, coral
+            Ungu        : purple, violet, indigo, plum
+            Pink        : pink, hotpink, deeppink
+            Putih       : white, snow, ivory
+            Hitam       : black
+            Abu-abu     : gray, silver, lightgray, darkgray, dimgray
+            Transparan  : transparent
+
+        2. HEX Color
+            Format paling umum dipakai di dunia nyata. Diawali tanda # diikuti 6 karakter heksadesimal.
+
+            Contoh dalam Code:
+            p { color: #ff0000; }
+            h1 { color: #0000ff; }
+            div { background: #1a1a2e; }
+
+            Cara membaca HEX: 
+            # 
+            f f -> Merah (RR)
+            0 0 -> Hijau (GG)
+            0 0 -> Biru (BB)
+
+        3. RGB & RGBA
+            Format berbasis angka 0-255 untuk setiap kanal warna.
+
+            Contoh dalam Code:
+            p { color: rgb(255, 0, 0); }
+            h1 { color: rgb(0, 0, 255); }
+            div { color: rgb(128, 128, 128); }
+
+            RGBA - dengan Alpha (transparansi)
+                Huruf 'A' = Alpha, nilainya 0.0 (transparan) hingga 1.0 (penuh)
+
+                Contoh:
+                .overlay { background: rgba(0, 0, 0, 0.5)}      -> Hitam 50% transparan
+
+        4. HSL & HSLA
+            HSL adalah format warna yang paling intuitif dan mudah dimodifikasi oleh manusia.
+
+            HSL (
+                Hue         -> 0 - 360      = Hue (Rona), Posisi warna di roda warna (0 - 360 derajat)
+                Saturation  -> 0 - 100%     = Saturation (Saturasi), Seberapa "Murni" warnanya 0% = abu-abu | 100% = warna paling pekat
+                Lightness   -> 0 - 100%     = Lightness (Kecerahan), 0% = hitam | 50% = warna normal | 100% = putih
+            )
+
+            HSLA - Dengan Transparansi
+
+                Contoh: 
+                .panel { background: hsla(220, 90%, 50%, 0.3); }        -> Biru dengan Transparansi 30%
+
+        
+        =========(Properi Background)=============
+
+        1. Background-color
+            Mengisi latar elemen dengan warna solid.
+
+            Contoh:
+            body { backgroun-color: white; }
+            .card { background-color: #f0f0f0; }
+            .alert { background-color: rgba(255, 0, 0, 0.1); }
+
+        2. Background-image
+            Menggunakan gambar sebagai latar elemen
+
+            Contoh:
+            .hero {
+                background-image: url('gambar/foto.jpg');
+            }
+            
+            /* Bisa juga pakai gradient sebagai background-image */
+            .header {
+                background-image: linear-gradient(to right, #667eea, #764ba2);
+            }
+
+        3. Background-repeat
+            Secara default, background image akan diulang(tile) untuk mengisi area kontrolnya:
+
+            Contoh:
+            .kotak {
+                background-image: url('pattern.png');
+                background-repeat: repeat;      /* default - ulang ke semua arah */
+                background-repeat: no-repeat;   /* tidak ulang */
+                background-repeat: repeat-x;    /* hanya ulang horizontal */
+                background-repeat: repeat-y;    /* hanya ulang vertikal */
+            }
+
+        4. Background-size
+            Mengatur ukuran gambar-background
+
+            Contoh:
+            .hero {
+                background-image: url('foto.jpg');
+                background-size: auto;          /* ukuran asli gambar (default) */
+                background-size: cover;         /* penuhi area, potong jika perlu */
+                background-size: contain;       /* tampilkan seluruh gambar, mungkin ada ruang kosong */
+                background-size: 100% 50%;      /* lebar 100%, tinggi 50% */
+                background-size: 300px;         /* lebar 300px, tinggi otomatis */
+            }
+            
+            Cover VS Contain - ini yang paling sering dipakai:
+                cover   -> gambar mengisi seluruh area, dipotong jika perlu
+                           Dipakai untuk hero image, card-image
+                
+                contain -> seluruh gambar terlihat, ada ruang kosong jika rasio berbeda
+                           Dipakai untuk logo, icon
+
+        5. Background-position
+            Mengatur posisi gambar Background.
+
+            Contoh:
+            .hero {
+                background-position: center;            /* tengah horizontal & vertikal */
+                background-position: top;               /* rata atas */
+                background-position: bottom right;      /* sudut kanan bawah */
+                background-position: 50% 50%            /* sama dengan center */
+                background-position: 20px 40px;         /* 20px dari kiri, 40px dari atas */
+            }
+
+            KOMBINASI YANG PALING SERING DIPAKAI UNTUK HERO IMAGE:
+            .hero {
+                background-image: url('foto.jpg');
+                background-size: cover;
+                background-position: center;
+                background-repeat: no-repeat;
+            }
+
+        6. Background-attachment
+            Mengatur apakah background ikut scroll atau diam.
+
+            Contoh:
+            .parallax {
+                background-attachment: scroll;          /* Ikut scroll (default) */
+                background-attachment: fixed;           /* diam saat halaman di-scroll (efex parallax) */
+            }
+
+        7. SHORTHAND BACKGROUND
+            Semua properti background bisa ditulis dalam satu baris
+
+            /* Format: color image repeat position / size attachment */
+            .hero {
+                background: #1a1a2e url('foto.jpg') no-repeat center / cover;
+            }
+
+            /* sama dengan */
+            .hero {
+                background-color: #1a1a2e;
+                background-image: url('foto.jpg');
+                background-repeat: no-repeat;
+                background-position: center;
+                background-size: cover;
+            }
+
+        8. Multiple Background
+            CSS memungkinkan beberapa background sekaligus, dipisah dengan koma. LAYER PERTAMA ada di atas:
+
+            .hero {
+                background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),        /* Overlay gelap */
+                            url('foto.jpg') center / cover;                                 /* foto di bawah */
+            }
+    -->
+
+    <!-- ============================================================================================================================================
+        =============================================================================================================================================
+        --- FORMAT WARNA DI CCS ---
+        Named color: color: red;
+                     color: tomato;
+            
+        HEX: color: #ff0000; (merah)
+
+        HEX pendek: color: #ff0; (sama dengan #ff0000)
+
+        RGB: color: rgb(255, 0, 0);
+
+        RGBA: color: rgba(255, 0, 0, 0.5);  -> huruf 'A' adalah transparansi(0-1)
+
+        HSL: color: hsl(0, 100%, 50%);      -> Hue, Saturation, Lightness
+    -->
+    <pre>
+        <code>
+            (--- PROPERTI BACKGROUND ---)
+
+            background-color: red;      -> warna latar belakang
+
+            background-image: url('gambar.jpg');        -> gambar sebagai latar belakang
+
+            background-size: cover;     -> gambar menutupi seluruh area
+
+            background-position: center;        -> posisi gambar
+
+            background-repeat: no-repeat;       -> jangan ulangi gambar
+
+            background-attachment: fixed;       -> latar belakang tidak bergerak
+        </code>
+    </pre>
+</body>
+</html>

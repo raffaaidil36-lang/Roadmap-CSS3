@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .artikel {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 40px;
+            border: 1px solid black;
+        }
+        .judul {
+            font-family: serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            margin-bottom: 12px;
+        }
+        /* h1 {color: red} */
+        .meta {
+            font-family: sans-serif;
+            font-size: 0.875rem;
+            color: #888;
+            letter-spacing: 0.03em;
+            margin-bottom: 24px;
+        }
+        .penulis {
+            font-weight: 600;
+            color: #555;
+            text-transform: capitalize;
+        }
+        .isi {
+            font-family: sans-serif;
+            font-size: 1.125rem;
+            color: #333;
+            line-height: 1.8;
+            text-align: justify;
+            margin-bottom: 24px;
+        }
+        .baca-lebih {
+            font-family: sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #3b82f6;
+            text-decoration: none;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+        }
+        .baca-lebih:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CONTOH NYATA - STYLING ARTIKEL -->
+
+    <article class="artikel">
+        <h1 class="judul">Belajar CSS ituh menyenangkan</h1>
+        <p class="meta">Ditulis oleh <span class="penulis">Raffa</span> . 5 menit baca</p>
+        <p class="isi">
+            CSS adalah bahasa yang mengatur tampilan halaman website, Lorem ipsum dolor sit amet consectetur, adipisicing elit. Iusto unde, labore nesciunt eos quia fugiat magnam quo enim culpa. Voluptate rem iusto fugit modi aperiam non veritatis sapiente fugiat magni.
+        </p>
+        <a href="#" class="baca-lebih">Baca SelengkapNya -></a>
+    </article>
+
+    <!-- 
+        ---------------------------------------------- (TOPIK 1.5 - TYPOGRAPHY) --------------------------------------------------
+            Typography adalah seni mengatur teks agar mudah dibaca dan enak dilihat. Di web, hampir 90% konten adalah teks - Jadi typography adalah salah satu skil CSSS
+        yang paling sering dipakai setiap hati.
+
+        Di topik ini akan bahas dua Kelompok besar:
+        1. Font - Jenis, Ukuran, ketebalan huruf
+        2. Text - Alignment, dekorasi, spasi, dan transformasik teks
+
+        ----------------
+        BAGIAN 1 - FONT
+        ----------------
+        1. Font-family
+            Menentukan jenis huruf yang dipakai
+        
+        CSS
+        p {
+            font-family: Arial, Helvatica, sans-serif;
+        }
+        
+        Kenapa ada beberapa nama Font dipisah koma?
+            : Ini disebut font-stack - daftar font cadangan. Browser akan mencoba font pertama, jika tidak ada di komputer pengguna, coba font yang kedua, dan seterusnya.
+            Font terakhir selalu berupa generic familiy sebagai pengaman.
+
+        2. Font-size
+            Mengatur ukuran teks.
+
+        CSS
+        h1 { font-size: 48px; }
+        h2 { font-size: 32px; }
+        p { font-size: 16px; }
+        small { font-size: 12px; }
+
+        Rekomendasi: pakai rem untuk font-size agar konsisten dan mudah di scale
+
+        3. Font-weight
+            Mengatur ketebalan huruf
+
+        CSS
+        p { font-weight: normal; }
+        b { font-weight: normal; }
+
+        h1 { font-weight: 300; }
+        h2{ font-weight: 400; }
+        
+        4. Font-style
+            Mengatur gaya huruf - tegak atau miring.
+
+        p { font-style: normal; }           /* tegak (deafult) */
+        em { font-style: italic; }          /* miring */
+        q { font-style: oblique; }          /* miring paksa (jarang dipakai) */
+
+        5. Font-variant
+            Fitur tipografi tambahan, yang paling sering dipakai adalah small-caps;
+
+        CSS
+        .caption {
+            font-variant : small-caps;
+            /* huruf kecil tampil seperti huruf kapital tapi ukurannya lebih kecil */
+        }
+
+        
+        ----------------
+        BAGIAN 2 - TEXT
+        ----------------
+
+        1. Color
+            Mengatur warna teks.
+        
+        CSS
+        p { color: #333333; }
+        p { color: #1a1a1a; }
+
+        2. Text-align
+            Mengatur rata horizontal teks
+
+        h1 { text-align: center; }
+        p { text-align: left; }
+        .harga { text-align: right; }
+        .paragraf { text-align: justify; }
+
+        3. Text-decoration
+            Mengatur dekorasi garis pada teks.
+
+        CSS
+        a { text-decoration: none; }                    /* hapus underline (sering dipakai di link) */
+        .penting { text-decoration: underline; }        /* garis  bawah */
+        .coret { text-decoration: line-through; }       /* text tercoret */
+        .atas { text-decoration: overline; }            /* garis di atas */
+
+            Kustomisasi text-decoration lebih lanjut:
+            CSS
+            a {
+                text-decoration: underline;
+                text-decoration-color: blue;
+                text-decoration-style: dashed;          /* solid, dashed, dotted, double, wavy */
+                text-decoration-thickness: 2px;         /* Ketebalan Garis */
+            }
+
+        4. Text-transform
+            Mengubah Kapitalisasi teks tanpa mengubah HTML.
+
+        CSS
+        .judul { text-transform: Uppercase; }           /* SEMUA HURUF KAPITAL */
+        .nama { text-transform: capitalize; }           /* Setiap Kata Kapital */
+        .normal { text-transform: lowercase; }          /* semua huruf kecil */
+        .reset { text-transform: none; }                /* seperti aslinya */
+
+        Kapan dipakai:
+            - uppercase -> Label, Badge, Tombol Kecil
+            - capitalize -> Judul, Nama orang
+            - lowercase -> Jarang, tapi ada kasus tertentu
+
+        5. Line-height
+            Mengatur jarak antar baris teks. Ini sangat mempengaruhi keterbacaan.
+
+        CSS
+        /* Nilai tanpa unit - ini yang direkomendasikan */
+        p { line-height: 1.6; }                         /* 1.6x dari font-size */
+
+        /* Nilai dengan Unit */
+        p { line-height: 24px; }                        /* tetap 24px tidak peduli font-size */
+        p { line-height: 160%; }                        /* sama dengan 1.6 */
+
+        6. Letter-spacing
+            Mengatur jaraknya antar huruf (character spacing / tracking).
+
+        CSS
+        h1 { letter-spacing: -0.02em; }                 /* rapat - untuk heading besar */
+        p { letter-spacing: -0.02em; }                  /* rapat - untuk heading besar */
+        .label { letter-spacing: 0.1em; }               /* renggang - untuk label/uppercase */
+        .spasi-jauh { letter-spacing: 0.3em; }          /* sangat renggang */
+
+        7. Word-spacing
+            Mengatur jarak antar kata.
+
+        CSS
+        p { word-spacing: normal; }                     /* default */
+        p { word-spacing: 4px; }                        /* lebih renggang */
+        p {word-spacing: -2px; }                        /* lebih rapat */
+
+        Jarang dimodifikasi secara drastis - biasanya dibiarkan default atau diubah sangat sedikit.
+
+        8. Text-indent
+            Mengatur indentasi baris pertama paragraf (seperti di buku).
+
+        CSS
+        p { text-indent: 2em; }                         /* baris pertama menjorok ke dalam */
+
+        9. White-space
+            Mengatur bagaimana teks dan spasi ditangani.
+
+        p { white-space: normal; }                      /* default - teks wrap otomatis */
+        p { white-space: nowrap; }                      /* teks tidak pernah turun baris */
+        p { white-space: pre; }                         /* spasi & baris baru dihormartim(seperti <pre>) */
+        p { white-space: pre-wrap; }                    /* seperti pre tapi tetap wrap */
+
+        nowrap Sering dipakai untuk:
+        - Teks yang tidak boleh wrap (nama, label satu baris)
+        - Teks di dalam tombol atau badge.
+
+        10. Text-overflow
+            Mengatur apa yang terjadi saat teks terlalu panjang dan meluap.
+
+        CSS
+        .judul-kartu {
+            white-space: nowrap;                        /* Jangan wrap */
+            overflow: hidden;                           /* sembunyikan yang meluap */
+            text-overflow: ellipse;                     /* tampilkan "..." di ujung */
+        }
+        Tiga properti ini harus dipakai bersamaan agar ellipsis (......) bekerja.
+
+        11. Teks-shadow
+            Menambahkan bayangan pada teks.
+
+        CSS
+
+        /* text-shadow: offset-x offset-y blur radius color */
+        h1 {
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Bayangan bercahaya (glow effect) */
+        .neon {
+            text-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff;
+        }
+        
+        /* Multiple shadow */
+        .dramatis {
+            text-shadow:
+                1px 1px 0 #000,
+                2px 2px 0 #333,
+                3px 3px 0 #666;
+        }
+    -->
+</body>
+</html>

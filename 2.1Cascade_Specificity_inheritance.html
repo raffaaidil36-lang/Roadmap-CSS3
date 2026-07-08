@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* Rule 1 */
+        /* p { color: gray ; } */
+
+        /* Rule 2 */
+        .teks-penting { color: blue; }
+
+        /* Rule 3 */
+        .artikel p { color: green; }
+
+        /* Rule 4 */
+        #konten p.teks-penting{ color: orange; }
+        
+        /* Rule 5 */
+        #konten .teks-penting { color: red; }
+
+        .card {
+            width: 300px;
+            border: 1px solid #999;
+            padding: 10px;
+            border-radius: 5px;
+            /* inheritance */
+            color: red;
+        }
+        h3, p {
+            color: i;
+            /* all: unset; */
+        }
+        h2 { color: black; }
+        .judul-utama { color: rgb(255, 0, 0); }
+
+        .banner h2 { color: orange; }
+
+        #promo h2 { color: green !important; }
+    </style>
+</head>
+<body>
+
+    <section id="promo" class="banner">
+        <h2 class="judul-utama" style="color: pink;">Flash Sale!</h2>
+    </section>
+    <div id="konten" class="artikel">
+        <p class="teks-penting">Paragraf ini warna apa?</p>
+    </div>
+
+    <div class="card">
+        <h3>M.Raffa Aidil</h3>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Qui, similique.</p>
+        <button>sent</button>
+    </div>
+    <!-- 
+        ==============================================
+        TOPIK 2.1 - CASCADE, SPECIFICITY, INHERITANCE
+        ==============================================
+        Ini adalah topik yang menjelaskan "Kenapa style tidak mau bekerja?" - Pertanyaan yang akan kamu tanyakan
+        ratusan kali selama belajar CSS.
+
+        Ada 3 mekanisme yang menentukan  style mana yang akhirnya diterapkan di bbrowser:
+        1. Cascade          -> urutan penulisan
+        2. Specificity      -> siapa yang lebih spesifik
+        3. Inheritance      -> diwariskan dari parent
+        Ketiganya bekerja bersama. Mari kita bedah satu per satu.
+
+        ------------------
+        Bagian 1 - Cascade
+        ------------------
+        Cascade adalah algoritma browser untuk memilih aturan CSS mana yang dipakai saat ada konflik.
+        Kata "Cascading" berarti mengalir seperti air terjun - Ada urutan prioritas dari atas ke bawah.
+        Browser akan mempertimbangkan 3 faktor secara berurutan:
+            Faktor 1: ORIGIN (dari mana CSS berasal)
+                Jika masih seri
+            Faktor 2: SPECIFICITY (seberapa spesifik selectornya)
+                Jika masih seri
+            Faktor 3: ORDER (urutan penulisan)
+
+            > Faktor 1 - Origin (Asal CSS)
+                CSS bisa berasal dari 3 sumber berbeda, dengan prioritas:
+
+                Prioritas tertinggi
+                1. Author CSS       -> CSS yang kamu tulis (inline, internal, eksternal)
+                2. User CSS         -> CSS yang dipasang pengguna di browsernya.
+                3. Browser CSS      -> Style default bawaan browser (user-agent stylesheet)
+                Prioritas terendah
+
+                BROWSER DEFAULT STYLE adalah alasan kenapa tag seperti <h1> secara default besar dan tebal, kemudia
+                tag <a> bewarna biru dan bergaris bawah, <ul> punya bullet point - meski KAMU tidak menulis CSS apapun.
+
+                    CSS yang kamu tulis akan MENIMPA browser default.
+
+            > Faktor 3 - Order (urutan Penulisan)
+                Jika dua aturan dari sumber yang sama punya SPECIFIITY yang sama, MAKA YANG DITULIS PALING BAWAH AKAN MENANG.
+
+                CSS
+                p { color: red; }           /* ditulis dulu */
+                p { color: blue; }          /* ditulis belakangan - MENANG */ 
+
+                Hasil: Semua <p> akan Bewarna BIRU
+
+                Ini juga berlaku antar File:
+                <link rel="stylesheet" href="reset.css">            /* dibaca dulu */
+                <link rel="stylesheet" href="style.css">            /* dibaca belakangan - menang jika konflik */
+        
+        ----------------------
+        Bagian 2 - Specificity
+        ----------------------
+        Specificity adalah Sistem Penilaian untuk menentukan selector mana yang "Lebih Kuat" saat ada konflik. Selector
+        dengan skor lebih tinggi selalu menang. tidak peduli urutan penulisan.
+
+            > Sistem Penilaian Specificity
+                Skor specificity dihitung dalam 3 kolom:
+
+                A       B           C
+              (ID)    (Class)   (Element)
+
+              Cara menghitung - hitung berapa banyak di selector kamu:
+
+              Kolom     Dihitung dari                                               Nilai
+              A         ID selector (#nama)                                         100 poin
+              B         Class (.nama), attribute([type]), pseudo-class(:hover)      10 poin
+              C         Element (p, div), pseudo-element (::before)                 1 poin               
+            
+            > Contoh Perhitungan Specificity
+            p                       /* A=0  B=0  C=1 -> skor: 001 */
+            .teks                   /* A=0  B=1  C=0 -> skor: 010 */
+            #judul                  /* A=1  B=0  C=0 -> skor: 100 */
+            div p                   /* A=0  B=0  C=2 -> skor: 002 */
+            .kartu p                /* A=0  B=1  C=1 -> skor: 011 */
+            .kartu .teks            /* A=0  B=2  C=0 -> skor: 020 */
+            #header .nav a          /* A=1  B=1  C=1 -> skor: 111 */
+            #header #nav            /* A=2  B=0  C=0 -> skor: 200 */
+            Cara membandingkan: Bandingkan kolom A dulu, Jika sama, lihat kolom B. Jika sama, lihat kolom C.
+
+            > Visualisasi Specificity
+            Semakin ke kanan = semakin kuat
+
+                LEMAH > Element     Class       ID          Inline          !important < KUAT
+                        (001)       (010)       (100)       (1000)          (Tidak terbatas/infinity)
+                        p { }       .teks { }   #judul{ }    style=""        color: red !important;
+
+            > Important - Senjata terakhir
+                !important menimpa semua aturan specificity, apapun selectornya.
+
+                CSS
+                p { color: red !important; }            /* Selalu menang */
+                #judul.teks-besar { color: blue; }      /* kalah meski spesifisitinya tinggi */
+            
+            > Pengecualian - Selector yang tidak dihitung
+                Beberapa selector modern tidak menambah specificity sama sekali:
+
+        ----------------------
+        Bagian 3 - Inheritance
+        ----------------------
+        Inheritance adalah mekanisme dimana beberapa properti CSS secara otomatis diwariskan dari elemen parent ke elemen child.
+
+            HTML
+            <div class="artikel">
+                <p>Ini teks di dalam  div</p>
+                <span>Ini span di dalam div</span>
+            </div>
+
+            CSS
+            .artikel {
+                color: navy;
+                font-family: 'Georgia', serif; 
+            }
+            
+            Disini <p> dan <span> secara otomatis mewarisi color dan font-family dari parent .artikel.
+
+            > PROPERTI YANG DIWARISKAN VS TIDAK DIWARISKAN
+                1. Properti yang diwariskan (inherited)
+                    - Typography & Text
+                        color, font-family, font-size, font-weight, font-style, line-height, letter-spacing, text-align, text-transform,
+                        text-indent, word-spacing, white-space
+
+                    - List:
+                        list-style, list-style-type
+
+                    - Lainnya:
+                        cursor, visibility, quotes
+
+                2. Property yang tidak diwariskan:
+                    - Box-model
+
+                    - Background
+
+                    - Layout
+
+                    - Visual
+            
+            > Mengontrol Inheritance secara manual
+                CSS menyediakan nilai khusus untuk mengontrol inheritance:
+
+                CSS
+                .child {
+                    /* inherit -> paksa wariskan dari parent, meski normalnya tidak diwariskan */
+                    border: inherit;
+
+                    /* initial -> kembalikan ke nilai default browser */
+                    color: initial;
+
+                    /* unset -> jika properti ini normalnya diwariskan, pakai inherit.
+                                jika tidak, pakai initial.
+                    font-size: unset;
+
+                    /* revert -> kembalikan ke style browser default (user-agent stylesheet)
+                    all: revert;
+                }
+                all: unset - mereset semua properti sekaligus. Berguna untuk "bersihkan" style elemen dari nol:
+
+                CSS
+                .tombol-bersih {
+                    all: unset;                     /* hapus semua style bawaan <button> */
+                    cursor: pointer;                
+                    /* sekarang styling dari awal */
+                }
+
+
+
+    
+    -->
+</body>
+</html>
