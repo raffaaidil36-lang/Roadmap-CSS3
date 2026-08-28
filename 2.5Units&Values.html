@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Topik 2.5 - Units & Values</title>
+    <style>
+        .box {
+            background-color: red;
+            margin: 5px;
+        }
+        .fifty-percent {
+            width:  50%;
+        }
+        .one-hundred-pixels {
+            width: 100px;
+        }
+        .parent {
+            width: 135px;
+            border: 1px solid black;
+        }
+
+    </style>
+</head>
+<body>
+    
+
+    <!-- Perbedaan Lebar Persentase dan Pixels -->
+    <div class="box fifty-percent">50%</div>
+    <div class="box one-hundred-pixels">100px</div>
+    <hr>
+
+    <div class="parent">
+        <div class="box fifty-percent">50%</div>
+        <div class="box one-hundred-pixels">100px</div>
+    </div>
+
+
+    <!-- 
+        ! ==================================== TOPIK 2.5 UNITS & VALUES =========================================
+        Units (satuan) adalah bagian yang selalu ada di hampir setiap baris CSS yang Anda tulis. Salah pilih unit bisa membuat layout
+        yang kaku, tidak responsive, atau tampil aneh di berbagai ukuran Layar. Setelah topik ini, Anda akan tah kapaki menggunakan
+        * px, rem, em, %, vw, vh dan tidak lagi sembarangan menggunakannya
+
+        Units di CSS dibagi menjadi 3 Kelompok besar:
+        1. Absolute Units   -> nilai tetap, tidak berubah
+        2. Relative Units   -> nilai relatif, terhadap sesuatu
+        3. Fungsi Values    -> nilai hasil kalkulasi/fungsi
+
+        ? Bagian 1 - ABSOLUTE UNITS
+        Nilai tidak berubah apapun yang terjadi - tidak peduli ukuran layar, font atau parent.
+
+        todo: 1. px (Pixel)
+
+        * px
+        Merupakan Unit absolute yang ukurannya tetap, kaku dan statis. (Jika anda menentukan width: 300px, maka kotak
+        tersebut akan tetap berukuran 300px, tidak peduli di buka di layar handphone yang kecil atau monitor komputer
+        yang sangat besar.)
+
+        * % / em / rem/ vw / vh
+        Ukurannya dinamis, bisa membesar atau mengecil sendiri mengikuti / Relatif terhadapa Induk, Teks atau ukuran
+        jendela browser.
+
+        Kapan pakai px?:
+        - Border
+        - Box-shadow
+        - Garis pembatas atau Ikon
+        - Hal-hal kecil yang butuh presisi
+        - Nilai yang memang harus tetap (tidak boleh scale)
+        Kapan JANGAN pakai px:
+        - font-size utama (pakai rem)
+        - Spacing yang harus proporsional dengan font
+        - Layout yang harus responsive
+
+
+        ? Bagian 2 - RELATIVE UNITS
+        Nilai berubah tergantung sesuatu yang jadi acuannya. Ini membuat layout lebih fleksibel dan responsive.
+
+        todo: 1. % (Percent)
+        Nilai relatif terhadap UKURAN PARENT-Nya (Induk/container) pembungkusnya.
+        
+
+        todo: 1. rem (Root Em)
+        Relative terhadap ukuran font "root"/html
+        Kapan pakai rem?:
+        - Pakai rem untuk font-size dan spacing utama (margin, padding global)
+        - Contoh Nyata: Mengatur ukuran judul, paragraf, dan padding kontainer
+        
+        h1 {
+            font-size: 2.5rem;
+        }
+
+        .container {
+            font-size: 2rem;
+        }
+
+        todo: 2. em
+        Relative terhadap ukuran font yang sedang digunakan
+        Relative terhadap elemen parentnya
+
+        Satuan ukuran em adalah ukuran relatif yang nilainya mengikuti besar huruf (font-size) dari elemen induknya (parent).
+        > Ukuran dinamis mengikuti induk
+        > Nilai 1em sama dengan ukuran elemen huruf saat itu
+        > Membantu tata letak agar rapi dan mudah diubah secara otomatis
+
+        Penggunaan yang Tepat:
+        - Membuat komponen Skalabel (Tombol, Ikon, Padding Proporsional). Sangat tepat digunakan pada pading, margin, atau border-radius pada elemen seperti tombol (button) atau kartu (card).
+        - Pakai em untuk spacing lokal yang harus proporsional dengan komponen
+
+
+
+    
+    
+    -->
+</body>
+</html>

@@ -120,10 +120,120 @@
 
         CSS
         
-        /* [attr]               -> Punya attribute ini (nilai apapun) */
-            [disable]   { opacity: 0.5; }
+        /* [attr]           -> Punya attribute ini (nilai apapun) */
+        [disable]           { opacity: 0.5; }
 
-        /* [attr="val"]     -> attribute
+        /* [attr="val"]     -> attribute dengan nilai PERSIS ini */
+        [type="text"]       { border; 1px solid gray}
+        [type="submit"]     { background: blue; }
+
+        /* [attr^="val"]    -> nilai DIAWALI dengan "val" */
+        [href^="https"]     { color: gren; }        Link aman
+        [href^="http"]      { color: orange; }      Link tidak aman
+        [class^="icon-"]     { /* semua class yang diwali "icon-" */}
+
+        /* [attr$="val"]    -> nilai DIAKHIRI dengan "val" */
+        [href$=".pdf"]      { /* link ke file PDF */ }
+        [href$=".jpg"]      { /* link ke gambarjpg *?}
+        [src$=".svg"]       { /* gambar SVG */ }
+
+        /* [attr*="val"]    -> nilai MENGANDUNG "val" di manapun
+        [class*="btn"]      { cursor: pointer; }
+        [href*="youtube"]   { color: red; }
+
+        /* [attr~="active"] -> nilai mengandung kata "val (dipisah spasi)" */
+        [class~="active"]   { font-weight: bold; }
+
+        /* [attr|="val"]    -> nilai PERSIS "val" atau diawali "val-" */
+        [lang|="en"]        { /* en, en-US, en-GB */ }
+
+        ? ----------------------------------- BAGIAN 3 - PSEUDO CLASS -----------------------------------------
+        Pseudo-class menarget elemen berdasarkan kondisi atau state elemen tersebut - bukan attribut HTML, tapi kondisi dinamis.
+        Diawali dengan tanda titik dua tunggal:
+
+        * 1. Pseudo-class Interaksi User
+        
+        Hover = Saat kursor di atas elemen
+        .tombol:hover {
+            background: darkblue;
+            transform: translateY(-2px);
+        }
+
+        Active = Saat elemen sedang di klik/di tekan
+        .tombol:active {
+            transform: translateY(0);
+            box-shadow: none;
+        }
+        
+        Focus = Saat elemen sedang difokus
+        input:focus {
+            outline: none;
+            border-color: red;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3)
+        }
+
+        Focus-visible = Fokus hanya dari keyboard (bukan klik mouse)
+        .tombol:focus-visible {
+            outline: 2px solid blue;
+            outline-offset: 2px;
+        }
+
+        Visited = Link yang sudah pernah dikunjungi
+        a:visited {
+            color: purple;
+        }
+
+        Link = Link yang belum pernah dikunjungi
+        a:link {
+            color: blue;
+        }
+
+        * 2. Pseudo-class Posisi (Structural)
+        Menargetkan elemen berdasarkan posisinya di antara saudara-saudaraNya.
+
+        - Anak pertama dari parent
+        li:first-child { font-weight: bold; }
+
+        - Anak terakhir dari parent
+        li:last-child { border-bottom: none; }
+
+        ? Anak ke-n (n dimulai dari 1)
+
+        - Anak ke - 3
+        li:nth-child(3) { color: red; }
+
+        - Anak yang Ganjil
+        li:nth-child(odd) { background: black; }
+
+        - Anak yang Genap
+        li:nth-child(even) { background: black; }
+
+        -Kelipatan 3: 3,6,9,12
+        li:nth-child(3n) { }
+
+        - Anak ke-n dari belakang / Anak ke-2 dari belakang
+        li:nth-last-child(2) { }
+
+        - Anak tunggal (tidak punya saudara)
+        p:only-child { }
+
+        ? Elemen pertama dari jenisnya dalam parent
+        
+        - <p> pertama dalam parent
+        p:first-of-type { }
+
+        - <h2> terakhir dalam parent
+        h2:last-of-type { }
+
+        - <p> ke-2 dalam parent
+        p:nth-of-type(2) { }
+
+
+        * 3. pseudo-class Form
+
+        Focus = Input yang sedang 
+
+
 
     
     -->

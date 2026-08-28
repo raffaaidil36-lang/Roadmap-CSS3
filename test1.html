@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Inter", sans-serif;
+        }
+        body {
+            background-color: #f8f9fa;
+        }
+        .card {
+            background-color: #fff;
+            width: min(90%, 300px);
+            margin: 100px auto;
+            border: 1px solid #d2d2d2;
+            padding: 1em;
+            border-radius: 0.70em;
+            box-shadow: 0 0.5em 1.5em rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+
+            /* layar 768px ke bawah */
+            font-size: 13px;
+        }
+        @media (min-width: 768px) {
+            .card {
+                width: min(90%, 350px);
+                font-size: 16px;
+
+            }
+        }
+        .card-icon {
+            background: linear-gradient(50deg, #a9a9fd, #505ae4);
+            color: #FFff;
+            padding: .5em ;
+            font-size: 2.8em;
+            border-radius: 50%;
+            text-align: center;
+            display: grid;
+            place-items: center;
+        }
+        .card-title {
+            margin-block: .5em;
+            font-size: 1.8em;
+            color: #101010;
+        }
+        .card-desc {
+            text-align: center;
+            color: #666;
+            font-size: .95em;
+            margin-bottom: 1.3em;
+        }
+        .card-btn {
+            font-size: 1em;
+            padding: 0.5em 1em;
+            border-radius: 1.1em;
+            border: none;
+            background-color: rgb(21, 21, 197);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="card">
+        <i class="card-icon bi bi-person-circle"></i>
+        <h2 class="card-title">Raffa</h2>
+        <p class="card-desc">Web Developer & UI/UXX Designer</p>
+        <button class="card-btn">View Portofolio</button>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+            font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+        }
+        /* pengaturan global */
+        html {
+            font-size: 16px;
+        }
+        body {
+            background-color: #f4f6f9;
+        }
+        
+        /* Style card */
+        .card-container {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+
+            padding: 40px 20px;
+        }
+
+        .card {
+            background: white;
+            max-width: 350px;
+            padding: 1.5em;
+            border-radius: 0.8em;
+            box-shadow: 0 0.5em 1.5em rgba(0, 0, 0, 0.1);
+
+            /* trik media query di sini */
+            font-size: 13px;
+        }
+
+        @media (min-width: 768px) {
+            .card {
+                font-size: 16px;
+            }
+        }
+
+        /* Isi kartu */
+        .card-badge {
+            display: inline-block;
+            background-color: #e6f4ea;
+            color: #137333;
+            font-size: 0.8em;
+            font-weight: bold;
+            padding: 0.3em 0.8em;
+            border-radius: 0.3em;
+            margin-bottom: 1em;
+        }
+        .card-title {
+            color: #333;
+            font-size: 1.4em;
+            margin-top: 0;
+            margin-bottom: 0.5em;
+        }
+        .card-desc {
+            color: #666;
+            font-size: 0.95em;
+            line-height: 1.5;
+            margin-bottom: 1.5em;
+        }
+        .card-btn {
+            background-color: #1a73e8;
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 0.8em;
+            border-radius: 0.4em;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <!-- card -->
+    <div class="card-container">
+        <div class="card">
+            <div class="card-badge">Promo</div>
+            <h2 class="card-title">Kelas Kilat CSS3</h2>
+            <p class="card-desc">Kuasai teknik layouting modern dengan satuan em dan rem dalam waktu singkat.</p>
+            <button class="card-btn">Daftar Sekarang</button>
+        </div>
+
+        <!-- <div class="card">
+            <div class="card-badge">Promo</div>
+            <h2 class="card-title">Kelas Kilat CSS3</h2>
+            <p class="card-desc">Kuasai teknik layouting modern dengan satuan em dan rem dalam waktu singkat.</p>
+            <button class="card-daftar">Daftar Sekarang</button>
+        </div>
+        
+        <div class="card">
+            <div class="card-badge">Promo</div>
+            <h2 class="card-title">Kelas Kilat CSS3</h2>
+            <p class="card-desc">Kuasai teknik layouting modern dengan satuan em dan rem dalam waktu singkat.</p>
+            <button class="card-daftar">Daftar Sekarang</button>
+        </div>
+
+        <div class="card">
+            <div class="card-badge">Promo</div>
+            <h2 class="card-title">Kelas Kilat CSS3</h2>
+            <p class="card-desc">Kuasai teknik layouting modern dengan satuan em dan rem dalam waktu singkat.</p>
+            <button class="card-daftar">Daftar Sekarang</button>
+        </div>
+        
+        <div class="card">
+            <div class="card-badge">Promo</div>
+            <h2 class="card-title">Kelas Kilat CSS3</h2>
+            <p class="card-desc">Kuasai teknik layouting modern dengan satuan em dan rem dalam waktu singkat.</p>
+            <button class="card-daftar">Daftar Sekarang</button>
+        </div> -->
+    </div>
+</body>
+</html>

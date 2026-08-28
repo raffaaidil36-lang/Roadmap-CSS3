@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS GRID</title>
+    <style>
+
+    </style>
+</head>
+<body>
+    
+    <!--
+            ! ==============================( CSS GRID )===========================================
+        
+        *   CSS Grid
+            Kalau Flexbox cocok untuk mengatur elemen dalam satu arah (baris atau kolom), maka CSS Grid cocok untuk membuat layout dua arah: baris dan kolom sekaligus.
+
+        *   1. display: grid
+            Sama seperti Flexbox, pertama kita aktifkan Grid pada container.
+
+        *   2. grid-template-columns
+            Ini adalah salah satu properti paling penting di CSS Grid.
+
+            Digunakan untuk menentukan jumlah dan ukuran kolom.
+
+        *   3. fr — Fraction
+            Dalam Grid kita sering menggunakan satuan fr.
+            fr berarti bagian dari ruang yang tersedia.
+
+        *   4. grid-template-rows
+            Kalau grid-template-columns mengatur kolom, maka grid-template-rows mengatur baris.
+
+        *   5. gap
+            Sama seperti Flexbox, Grid juga memiliki gap.
+
+        *   6. repeat()
+            Daripada menulis:   grid-template-columns: 1fr 1fr 1fr 1fr;
+            kita bisa menulis:
+
+            grid-template-columns: repeat(4, 1fr);
+
+            Artinya:
+
+            Buat 4 kolom, masing-masing 1fr.
+
+        *   7. grid-column
+            Nah, ini salah satu kelebihan besar Grid.
+
+            Kita bisa menentukan sebuah item harus mengambil berapa kolom.
+
+        *   8. grid-row
+            Sama seperti grid-column, tetapi untuk baris.
+
+        *   9. grid-column-start dan grid-column-end
+            Kita juga bisa menentukan posisi berdasarkan garis Grid.
+
+        *   10. grid-row
+            Bisa juga menentukan posisi baris:
+
+        *   11. justify-items
+            Mengatur posisi item secara horizontal di dalam cell.
+
+            justify-items: start;
+            justify-items: center;
+            justify-items: end;
+            justify-items: stretch;
+
+        *   12. align-items
+            Mengatur posisi item secara vertikal di dalam cell.
+
+        *   13. place-items
+            Ini adalah shortcut untuk:
+
+            align-items
+            justify-items
+
+        *   14. justify-content
+            Mengatur posisi seluruh Grid secara horizontal di dalam container.
+
+        *   15. align-content
+            Mengatur posisi seluruh Grid secara vertikal.
+
+
+            ?   Perlu dibedakan:
+                justify-items
+                → posisi ITEM di dalam cell
+
+                justify-content
+                → posisi GRID di dalam container
+
+        *   16. minmax()
+            minmax() sangat berguna untuk membuat layout responsive.
+
+        *   17. auto-fit dan auto-fill
+            Ini sangat populer untuk membuat Grid responsive.
+
+        ?   ===================================( RINGKASAN )=======================================
+
+            Properti	            Fungsi
+
+            display: grid	        Mengaktifkan Grid
+            grid-template-columns	Mengatur kolom
+            grid-template-rows	    Mengatur baris
+            gap	                    Jarak antar cell
+            row-gap	                Jarak antar baris
+            column-gap	            Jarak antar kolom
+            grid-column	            Mengatur posisi/rentang kolom
+            grid-row	            Mengatur posisi/rentang baris
+            grid-column-start	    Awal kolom
+            grid-column-end	        Akhir kolom
+            grid-row-start	        Awal baris
+            grid-row-end	        Akhir baris
+            justify-items	        Posisi item horizontal
+            align-items	            Posisi item vertikal
+            place-items	            Shortcut justify-items + align-items
+            justify-content	        Posisi Grid horizontal
+            align-content	        Posisi Grid vertikal
+            repeat()	            Mengulang pola kolom/baris
+            minmax()	            Menentukan ukuran minimum & maksimum
+
+            grid-template-area
+            justify-self
+            align-self
+
+        *   Grid Impilicit
+            grid-auto-rows
+            grid-auto-columns
+            grid-auto-flow
+
+        ?   ===================================================================================
+
+        *   BAGIAN 6 - POLA LAYOUT GRID
+            Pola	            Cocok untuk
+            Standard Grid	    Card, produk
+            Masonry	            Gallery, Pinterest
+            Magazine	        Blog, berita
+            Bento	            Landing page, portfolio
+            Holy Grail	        Website lengkap
+            Full Bleed	        Blog, landing page
+            Split Screen	    Hero, login
+            Asymmetric	        Portfolio, landing page
+            Auto Grid	        Responsive cards
+            Dashboard	        Admin panel, analytics
+
+    -->
+
+</body>
+</html>
